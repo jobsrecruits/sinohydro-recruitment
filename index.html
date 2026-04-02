@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sinohydro Company Workers Recruitment</title>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  color: white;
+
+  background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  font-size: 24px;
+  background: rgba(0,0,0,0.6);
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  margin: 10px;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  background: green;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: none;
+}
+
+#formSection {
+  display: none;
+}
+
+.copy-btn {
+  background: blue;
+  margin-top: 5px;
+}
+
+canvas {
+  background: white;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <i class="fa-solid fa-building"></i>
+  Sinohydro Company Workers Recruitment (China 🇨🇳 + Rwanda 🇷🇼)
+</header>
+
+<div class="container">
+
+  <h2>Available Jobs</h2>
+  <div id="jobList"></div>
+
+  <div id="formSection">
+    <h2>Application Form</h2>
+
+    <input type="text" id="name" placeholder="Full Name (min 3 letters)">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="phone" placeholder="Phone Number (10 digits)">
+    <input type="text" id="location" placeholder="Location">
+    <textarea id="skills" placeholder="Additional Skills"></textarea>
+
+    <h3>Payment: 5000 RWF</h3>
+    <p>This money is for budgets and other requirements in training.</p>
+
+    <p>Pay using MTN code:</p>
+    <b id="paycode">*182*1*1*0791015988#</b><br>
+    <button class="copy-btn" onclick="copyCode()">Copy Code</button>
+
+    <br><br>
+    <button onclick="submitApplication()">Submit Application</button>
+  </div>
+
+  <canvas id="chart" width="300" height="200"></canvas>
+
+</div>
+
+<script>
+const jobs = [
+  "Civil Engineer",
+  "Electrician",
+  "Mechanical Technician",
+  "Project Manager",
+  "Safety Officer",
+  "Painter",
+  "Carpenter",
+  "Plumbing",
+  "Welding",
+  "Surveying",
+  "Automatic Service",
+  "Domestic Installation"
+];
+
+let selectedJob = "";
+let jobCount = {};
+
+// Display jobs
+const jobList = document.getElementById("jobList");
+
+jobs.forEach(job => {
+  jobCount[job] = 0;
+
+  jobList.innerHTML += `
+    <div class="card">
+      <h3>${job} - <span style="color:lightgreen;">200,000 RWF</span></h3>
+      <button onclick="applyJob('${job}')">Apply</button>
+    </div>
+  `;
+});
+
+// Apply
+function applyJob(job) {
+  selectedJob = job;
+  document.getElementById("formSection").style.display = "block";
+}
+
+// Copy payment code
+function copyCode() {
+  const code = document.getElementById("paycode").innerText;
+  navigator.clipboard.writeText(code);
+  alert("Code copied!");
+}
+
+// Validation + WhatsApp
+function submitApplication() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  const location = document.getElementById("location").value;
+  const skills = document.getElementById("skills").value;
+
+  if(name.length < 3) return alert("Name too short!");
+  if(!email.includes("@")) return alert("Invalid email!");
+  if(phone.length < 10) return alert("Invalid phone!");
+
+  jobCount[selectedJob]++;
+
+  const message =
+`New Application:
+Job: ${selectedJob}
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Location: ${location}
+Skills: ${skills}`;
+
+  window.open(`https://wa.me/250782181775?text=${encodeURIComponent(message)}`);
+
+  drawChart();
+}
+
+// Chart
+function drawChart() {
+  const canvas = document.getElementById("chart");
+  const ctx = canvas.getContext("2d");
+
+  ctx.clearRect(0,0,300,200);
+
+  let x = 10;
+  for(let job in jobCount) {
+    let height = jobCount[job] * 20;
+
+    ctx.fillRect(x, 200 - height, 15, height);
+    x += 20;
+  }
+}
+</script>
+
+</body>
+</html>
